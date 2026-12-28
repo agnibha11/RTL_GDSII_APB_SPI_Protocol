@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Open layouts in the KLayout GUI with ASAP7 layer names and colours.
+exec klayout -nn "${SPI_TOOLS:-$HOME/tools}/spi-env/klayout/asap7.lyt" \
+  -l "${ORFS_DIR:-$HOME/OpenROAD-flow-scripts}/flow/platforms/asap7/KLayout/asap7.lyp" "$@"

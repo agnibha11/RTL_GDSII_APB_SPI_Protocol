@@ -15,6 +15,7 @@ An earlier version of this project targeted the SkyWater 130nm planar node. It h
 
 ## Table of Contents
 
+- [Setup & Running the Flow](#setup--running-the-flow)
 - [Why ASAP7 / 7nm FinFET](#why-asap7--7nm-finfet)
 - [RTL Architecture & Hardware Specifications](#rtl-architecture--hardware-specifications)
   - [Top-Level Module (`spi_top`)](#top-level-module-spi_top)
@@ -48,6 +49,59 @@ An earlier version of this project targeted the SkyWater 130nm planar node. It h
 - [Results at a Glance](#results-at-a-glance)
 - [Toolchain](#toolchain)
 
+
+---
+
+## Setup & Running the Flow
+
+You need an x86-64 Linux machine. This was tested on Ubuntu 26.04 with 14 GB of RAM. Allow about 1 GB of downloads and 5 GB of disk space.
+
+**1. Install the system packages** (Ubuntu/Debian):
+
+```bash
+sudo apt install git curl python3 python3-venv klayout graphviz iverilog \
+  libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 \
+  libxcb-util1 libxcb-xkb1 libxkbcommon-x11-0 libsm6 libice6
+```
+
+**2. Clone the repo and install the tools:**
+
+```bash
+git clone https://github.com/agnibha11/RTL_GDSII_APB_SPI_Protocol.git
+cd RTL_GDSII_APB_SPI_Protocol
+setup/install.sh
+```
+
+This needs no `sudo` and does not edit your shell configuration. It downloads prebuilt binaries, verifies their checksums and checks that each tool runs. If a download is interrupted, run it again.
+
+| Installed | Location |
+| :--- | :--- |
+| OpenROAD, Yosys 0.72 (OSS CAD Suite) | `~/tools` |
+| ASAP7 platform files (OpenROAD-flow-scripts) | `~/OpenROAD-flow-scripts` |
+
+**3. Run the flow:**
+
+```bash
+source setup/env.sh      # in every new terminal
+setup/run_flow.sh        # all stages, synthesis to GDSII
+```
+
+Everything is written to `build/`, so the results committed in this repo are not touched. Find the outputs in `build/results/` and the logs in `build/logs/`. To rerun only some stages, name them: `setup/run_flow.sh cts global_route`.
+
+**4. View the results:**
+
+```bash
+klayout-asap7 build/results/netlists/GDSII/spi_top.gds   # final layout
+openroad -gui -db build/results/netlists/physical_signoff.odb
+```
+
+**Good to know**
+
+- Results will not match the numbers in this README exactly, because they came from earlier tool versions.
+- Yosys must be 0.68 or newer. The `yosys` package of older distributions is not suitable.
+- OpenROAD keeps only its newest daily builds online. If the tested one is gone, the installer warns you and uses the newest.
+- To install elsewhere, set `SPI_TOOLS` and `ORFS_DIR` before running the installer and before sourcing `env.sh`.
+- `setup/install.sh --extras` adds the KLayout Python module and the ASAP7 cell netlist, for DRC and LVS work. `--full-pdk` adds the complete ASAP7 repo (19 GB). `--check` only checks the installation.
 
 ---
 

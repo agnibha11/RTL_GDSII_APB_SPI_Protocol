@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "${SPI_TOOLS:-$HOME/tools}/oss-cad-suite/bin/yosys" "$@"
