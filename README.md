@@ -95,14 +95,6 @@ klayout-asap7 build/results/netlists/GDSII/spi_top.gds   # final layout
 openroad -gui -db build/results/netlists/physical_signoff.odb
 ```
 
-**Good to know**
-
-- Results will not match the numbers in this README exactly, because they came from earlier tool versions.
-- Yosys must be 0.68 or newer. The `yosys` package of older distributions is not suitable.
-- OpenROAD keeps only its newest daily builds online. If the tested one is gone, the installer warns you and uses the newest.
-- To install elsewhere, set `SPI_TOOLS` and `ORFS_DIR` before running the installer and before sourcing `env.sh`.
-- `setup/install.sh --extras` adds the KLayout Python module and the ASAP7 cell netlist, for DRC and LVS work. `--full-pdk` adds the complete ASAP7 repo (19 GB). `--check` only checks the installation.
-
 ---
 
 ## Why ASAP7 / 7nm FinFET
