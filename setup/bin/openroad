@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Batch runs draw save_image offscreen, so they need no display.
+# GUI runs use X11/XWayland: the prebuilt binary has no Qt wayland plugin.
+if [ -z "${QT_QPA_PLATFORM:-}" ]; then
+  export QT_QPA_PLATFORM=offscreen
+  for a in "$@"; do [ "$a" = -gui ] && export QT_QPA_PLATFORM=xcb; done
+fi
+exec "${SPI_TOOLS:-$HOME/tools}/openroad/current/usr/bin/openroad" "$@"
