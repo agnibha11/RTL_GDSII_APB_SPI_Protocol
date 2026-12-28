@@ -7,11 +7,14 @@
 # top level design name
 set DESIGN_NAME spi_top
 
+# project root: the folder above scripts/, wherever the repo is cloned
+set PROJECT_DIR [file dirname [file dirname [file normalize [info script]]]]
+
 # project directories
 set openROAD "$::env(HOME)/OpenROAD-flow-scripts"
-set REPORT_DIR "$::env(HOME)/Documents/Projects/RTL_GDS_SPI/reports"
-set NETLIST_DIR "$::env(HOME)/Documents/Projects/RTL_GDS_SPI/netlists"
-set CONSTRAINTS_DIR "$::env(HOME)/Documents/Projects/RTL_GDS_SPI/constraints"
+set REPORT_DIR "$PROJECT_DIR/reports"
+set NETLIST_DIR "$PROJECT_DIR/netlists"
+set CONSTRAINTS_DIR "$PROJECT_DIR/constraints"
 
 # Synthesized netlist
 set SYNTH_NETLIST \
@@ -22,7 +25,7 @@ set SDC_FILE \
 "$CONSTRAINTS_DIR/constraints.sdc"
 
 set LIBERTY \
-"$::env(HOME)/Documents/Projects/RTL_GDS_SPI/LIBERTY/asap7_merged_combo.lib"
+"$PROJECT_DIR/LIBERTY/asap7_merged_combo.lib"
 
 set ASAP7_PLATFORM "$openROAD/flow/platforms/asap7"
 

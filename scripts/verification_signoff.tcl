@@ -9,8 +9,11 @@
 # top level design name
 set DESIGN_NAME spi_top
 
+# project root: the folder above scripts/, wherever the repo is cloned
+set PROJECT_DIR [file dirname [file dirname [file normalize [info script]]]]
+
 # project directories
-set REPORT_DIR "$::env(HOME)/Documents/Projects/RTL_GDS_SPI/reports"
+set REPORT_DIR "$PROJECT_DIR/reports"
 
 # TritonRoute DRC report generated during detail_route.tcl
 set TRITON_DRC_FILE "$REPORT_DIR/detail_route_drc.rpt"
